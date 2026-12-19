@@ -7,14 +7,20 @@ const DAY_MINUTES = 24 * 60
 
 interface WorkState {
   startTime: string
+  lunchMode: 'duration' | 'range'
   lunchMinutes: number
+  lunchFrom: string
+  lunchTo: string
   targetMinutes: number
   breaks: { id: number; minutes: number }[]
 }
 
 const DEFAULT_STATE: WorkState = {
   startTime: '08:00',
+  lunchMode: 'duration',
   lunchMinutes: 30,
+  lunchFrom: '12:00',
+  lunchTo: '12:30',
   targetMinutes: 8 * 60 + 30,
   breaks: [],
 }
@@ -72,8 +78,12 @@ export default function App() {
     setState((s) => ({ ...s, ...patch }))
 
   const startMin = timeToMinutes(state.startTime)
+  const lunchMin =
+    state.lunchMode === 'range'
+      ? Math.max(0, timeToMinutes(state.lunchTo) - timeToMinutes(state.lunchFrom))
+      : state.lunchMinutes
   const extraBreakMin = state.breaks.reduce((sum, b) => sum + b.minutes, 0)
-  const totalBreakMin = state.lunchMinutes + extraBreakMin
+  const totalBreakMin = lunchMin + extraBreakMin
   const endMin = startMin + state.targetMinutes + totalBreakMin
   const nextDay = endMin >= DAY_MINUTES
   const nowMin = now.getHours() * 60 + now.getMinutes()
@@ -122,14 +132,49 @@ export default function App() {
                   onChange={(e) => update({ startTime: e.target.value })}
                 />
               </label>
-              <label className="field">
-                <span>{t('lunchBreak')}</span>
-                <input
-                  type="time"
-                  value={minutesToTime(state.lunchMinutes)}
-                  onChange={(e) => update({ lunchMinutes: timeToMinutes(e.target.value) })}
-                />
-              </label>
+              <div className="field">
+                <div className="field-label-row">
+                  <span>{t('lunchBreak')}</span>
+                  <div className="mini-toggle" role="group">
+                    <button
+                      className={state.lunchMode === 'duration' ? 'active' : ''}
+                      onClick={() => update({ lunchMode: 'duration' })}
+                    >
+                      {t('duration')}
+                    </button>
+                    <button
+                      className={state.lunchMode === 'range' ? 'active' : ''}
+                      onClick={() => update({ lunchMode: 'range' })}
+                    >
+                      {t('fromTo')}
+                    </button>
+                  </div>
+                </div>
+                {state.lunchMode === 'duration' ? (
+                  <input
+                    type="time"
+                    value={minutesToTime(state.lunchMinutes)}
+                    onChange={(e) => update({ lunchMinutes: timeToMinutes(e.target.value) })}
+                  />
+                ) : (
+                  <div className="lunch-range">
+                    <input
+                      type="time"
+                      aria-label={t('from')}
+                      value={state.lunchFrom}
+                      onChange={(e) => update({ lunchFrom: e.target.value })}
+                    />
+                    <span className="range-sep">–</span>
+                    <input
+                      type="time"
+                      aria-label={t('to')}
+                      value={state.lunchTo}
+                      onChange={(e) => update({ lunchTo: e.target.value })}
+                    />
+                    <span className="range-result">= {formatDuration(lunchMin)}</span>
+                  </div>
+                )}
+              </div>
             </div>
           </section>
 

@@ -108,15 +108,11 @@
 
 /* Fields */
 .field-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
   gap: 12px;
-}
-
-@media (max-width: 400px) {
-  .field-row {
-    grid-template-columns: 1fr;
-  }
+  align-items: flex-end;
+  justify-content: space-around;
 }
 
 .field {
@@ -125,6 +121,7 @@
   gap: 6px;
   font-size: 0.9rem;
   color: var(--text-muted);
+  min-width: 0;
 }
 
 input[type='time'] {
@@ -141,6 +138,66 @@ input[type='time'] {
 input[type='time']:focus {
   outline: 2px solid var(--accent);
   outline-offset: -1px;
+}
+
+/* Lunch mode toggle */
+.field > span:first-child {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+}
+
+.field-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 28px;
+}
+
+.mini-toggle {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.mini-toggle button {
+  font: inherit;
+  font-size: 0.75rem;
+  padding: 4px 9px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.mini-toggle button.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.lunch-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.range-sep {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.lunch-range input[type='time'] {
+  min-width: 0;
+  flex: 1 1 0;
+}
+
+.range-result {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Breaks */
