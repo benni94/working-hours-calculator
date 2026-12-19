@@ -1,0 +1,7 @@
+services:
+  working-hours-calculator:
+    build: .
+    container_name: working-hours-calculator
+    ports:
+      - "8123:80"
+    restart: unless-stopped
