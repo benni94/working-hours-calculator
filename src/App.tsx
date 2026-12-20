@@ -67,6 +67,7 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('whc-language', lang)
     document.documentElement.lang = lang
+    document.title = translate(lang, 'docTitle')
   }, [lang])
 
   useEffect(() => {

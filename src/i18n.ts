@@ -3,6 +3,7 @@ export type Language = 'en' | 'de'
 const translations = {
   en: {
     appTitle: 'Working Hours',
+    docTitle: 'Working Hours Calculator',
     dailyTarget: 'Daily target',
     workDay: 'Work day',
     startTime: 'Start time',
@@ -29,6 +30,7 @@ const translations = {
   },
   de: {
     appTitle: 'Arbeitszeit',
+    docTitle: 'Arbeitszeit Rechner',
     dailyTarget: 'Tagesziel',
     workDay: 'Arbeitstag',
     startTime: 'Startzeit',
