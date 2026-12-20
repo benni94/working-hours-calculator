@@ -1,18 +1,18 @@
-import { useEffect, useState } from 'react'
-import { detectLanguage, translate, type Language, type TranslationKey } from './i18n'
-import './App.css'
+import { useEffect, useState } from 'react';
+import { detectLanguage, translate, type Language, type TranslationKey } from './i18n';
+import './App.css';
 
-const STORAGE_KEY = 'working-hours-v1'
-const DAY_MINUTES = 24 * 60
+const STORAGE_KEY = 'working-hours-v1';
+const DAY_MINUTES = 24 * 60;
 
 interface WorkState {
-  startTime: string
-  lunchMode: 'duration' | 'range'
-  lunchMinutes: number
-  lunchFrom: string
-  lunchTo: string
-  targetMinutes: number
-  breaks: { id: number; minutes: number }[]
+  startTime: string;
+  lunchMode: 'duration' | 'range';
+  lunchMinutes: number;
+  lunchFrom: string;
+  lunchTo: string;
+  targetMinutes: number;
+  breaks: { id: number; minutes: number; }[];
 }
 
 const DEFAULT_STATE: WorkState = {
@@ -23,81 +23,81 @@ const DEFAULT_STATE: WorkState = {
   lunchTo: '12:30',
   targetMinutes: 8 * 60 + 30,
   breaks: [],
-}
+};
 
-let nextBreakId = 1
+let nextBreakId = 1;
 
 function timeToMinutes(value: string): number {
-  const [h, m] = value.split(':').map(Number)
-  return (h || 0) * 60 + (m || 0)
+  const [h, m] = value.split(':').map(Number);
+  return (h || 0) * 60 + (m || 0);
 }
 
 function minutesToTime(minutes: number): string {
-  const m = ((minutes % DAY_MINUTES) + DAY_MINUTES) % DAY_MINUTES
-  return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`
+  const m = ((minutes % DAY_MINUTES) + DAY_MINUTES) % DAY_MINUTES;
+  return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 }
 
 function formatDuration(minutes: number): string {
-  const sign = minutes < 0 ? '-' : ''
-  const abs = Math.abs(minutes)
-  return `${sign}${Math.floor(abs / 60)}:${String(abs % 60).padStart(2, '0')} h`
+  const sign = minutes < 0 ? '-' : '';
+  const abs = Math.abs(minutes);
+  return `${sign}${Math.floor(abs / 60)}:${String(abs % 60).padStart(2, '0')} h`;
 }
 
 function loadState(): WorkState {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    if (raw) return { ...DEFAULT_STATE, ...JSON.parse(raw) }
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return { ...DEFAULT_STATE, ...JSON.parse(raw) };
   } catch {
     /* ignore corrupted storage */
   }
-  return DEFAULT_STATE
+  return DEFAULT_STATE;
 }
 
 export default function App() {
-  const [state, setState] = useState<WorkState>(loadState)
-  const [lang, setLang] = useState<Language>(detectLanguage)
-  const [now, setNow] = useState(() => new Date())
+  const [state, setState] = useState<WorkState>(loadState);
+  const [lang, setLang] = useState<Language>(detectLanguage);
+  const [now, setNow] = useState(() => new Date());
 
-  const t = (key: TranslationKey) => translate(lang, key)
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
-  }, [state])
+  const t = (key: TranslationKey) => translate(lang, key);
 
   useEffect(() => {
-    localStorage.setItem('whc-language', lang)
-    document.documentElement.lang = lang
-    document.title = translate(lang, 'docTitle')
-  }, [lang])
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }, [state]);
 
   useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 15_000)
-    return () => clearInterval(timer)
-  }, [])
+    localStorage.setItem('whc-language', lang);
+    document.documentElement.lang = lang;
+    document.title = translate(lang, 'docTitle');
+  }, [lang]);
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 15_000);
+    return () => clearInterval(timer);
+  }, []);
 
   const update = (patch: Partial<WorkState>) =>
-    setState((s) => ({ ...s, ...patch }))
+    setState((s) => ({ ...s, ...patch }));
 
-  const startMin = timeToMinutes(state.startTime)
+  const startMin = timeToMinutes(state.startTime);
   const lunchMin =
     state.lunchMode === 'range'
       ? Math.max(0, timeToMinutes(state.lunchTo) - timeToMinutes(state.lunchFrom))
-      : state.lunchMinutes
-  const extraBreakMin = state.breaks.reduce((sum, b) => sum + b.minutes, 0)
-  const totalBreakMin = lunchMin + extraBreakMin
-  const endMin = startMin + state.targetMinutes + totalBreakMin
-  const nextDay = endMin >= DAY_MINUTES
-  const nowMin = now.getHours() * 60 + now.getMinutes()
-  const workedMin = nowMin - startMin - totalBreakMin
-  const remainingMin = endMin - nowMin
-  const progress = Math.min(Math.max(workedMin / state.targetMinutes, 0), 1)
-  const done = remainingMin <= 0
+      : state.lunchMinutes;
+  const extraBreakMin = state.breaks.reduce((sum, b) => sum + b.minutes, 0);
+  const totalBreakMin = lunchMin + extraBreakMin;
+  const endMin = startMin + state.targetMinutes + totalBreakMin;
+  const nextDay = endMin >= DAY_MINUTES;
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+  const workedMin = nowMin - startMin - totalBreakMin;
+  const remainingMin = endMin - nowMin;
+  const progress = Math.min(Math.max(workedMin / state.targetMinutes, 0), 1);
+  const done = remainingMin <= 0;
 
   return (
     <div className="app">
       <header className="header">
-        <h1>{t('appTitle')}</h1>
         <div className="header-controls">
+          <h1>{t('appTitle')}</h1>
           <div className="lang-toggle" role="group" aria-label="Language">
             {(['en', 'de'] as const).map((l) => (
               <button
@@ -250,5 +250,5 @@ export default function App() {
         </section>
       </main>
     </div>
-  )
+  );
 }
