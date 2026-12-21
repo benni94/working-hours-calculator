@@ -5,6 +5,8 @@
   --text-muted: #656b76;
   --border: #e2e4e9;
   --accent: #4f46e5;
+  --on-accent: #ffffff;
+  --on-danger: #ffffff;
   --accent-hover: #4338ca;
   --accent-soft: rgba(79, 70, 229, 0.1);
   --danger: #dc2626;
@@ -29,6 +31,8 @@
     --text-muted: #9aa1ac;
     --border: #2c303a;
     --accent: #818cf8;
+    --on-accent: #111318;
+    --on-danger: #111318;
     --accent-hover: #a5b0fb;
     --accent-soft: rgba(129, 140, 248, 0.15);
     --danger: #f87171;

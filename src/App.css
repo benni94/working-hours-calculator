@@ -43,14 +43,16 @@
   font-size: 0.85rem;
   padding: 7px 12px;
   border: none;
-  background: var(--surface);
-  color: var(--text-muted);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
   cursor: pointer;
 }
 
 .lang-toggle button.active {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / 20%);
 }
 
 .target {
@@ -132,8 +134,8 @@ input[type='time'] {
   font: inherit;
   font-size: 1.1rem;
   color: var(--text);
-  background: var(--bg);
-  border: 1px solid var(--border);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
   border-radius: 8px;
   padding: 10px 12px;
   width: 100%;
@@ -161,7 +163,7 @@ input[type='time']:focus {
 
 .mini-toggle {
   display: flex;
-  border: 1px solid var(--border);
+  border: 1px solid var(--accent);
   border-radius: 6px;
   overflow: hidden;
 }
@@ -171,14 +173,16 @@ input[type='time']:focus {
   font-size: 0.75rem;
   padding: 4px 9px;
   border: none;
-  background: transparent;
-  color: var(--text-muted);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
   cursor: pointer;
 }
 
 .mini-toggle button.active {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / 20%);
 }
 
 .lunch-range {
@@ -217,8 +221,8 @@ input[type='time']:focus {
   width: 40px;
   height: 40px;
   border-radius: 8px;
-  border: 1px solid var(--border);
-  background: transparent;
+  border: 1px solid var(--danger);
+  background: color-mix(in srgb, var(--danger) 10%, var(--surface));
   color: var(--danger);
   font-size: 1.3rem;
   cursor: pointer;
@@ -232,16 +236,16 @@ input[type='time']:focus {
   width: 100%;
   padding: 10px;
   border-radius: 8px;
-  border: 1px dashed var(--border);
-  background: transparent;
-  color: var(--accent);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
   font: inherit;
   cursor: pointer;
 }
 
 .add-btn:hover {
-  border-color: var(--accent);
-  background: var(--accent-soft);
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
 }
 
 .break-total,
@@ -309,4 +313,30 @@ input[type='time']:focus {
 
 .stats dd.success {
   color: var(--success);
+}
+
+.lang-toggle {
+  border-color: var(--accent);
+}
+
+.lang-toggle button:hover,
+.mini-toggle button:hover {
+  background: var(--accent-hover);
+  color: var(--on-accent);
+}
+
+button:focus-visible,
+input[type='time']:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+input[type='time']:hover {
+  border-color: var(--accent-hover);
+  box-shadow: 0 0 0 1px var(--accent-hover);
+}
+
+.icon-btn:hover {
+  background: var(--danger);
+  color: var(--on-danger);
 }
