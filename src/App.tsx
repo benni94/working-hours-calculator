@@ -125,14 +125,29 @@ export default function App() {
           <section className="card">
             <h2>{t('workDay')}</h2>
             <div className="field-row">
-              <label className="field">
-                <span>{t('startTime')}</span>
+              <div className="field">
+                <div className="field-label-row">
+                  <label htmlFor="start-time">{t('startTime')}</label>
+                  <div className="mini-toggle">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const current = new Date()
+                        setNow(current)
+                        update({ startTime: minutesToTime(current.getHours() * 60 + current.getMinutes()) })
+                      }}
+                    >
+                      {t('now')}
+                    </button>
+                  </div>
+                </div>
                 <input
+                  id="start-time"
                   type="time"
                   value={state.startTime}
                   onChange={(e) => update({ startTime: e.target.value })}
                 />
-              </label>
+              </div>
               <div className="field">
                 <div className="field-label-row">
                   <span>{t('lunchBreak')}</span>

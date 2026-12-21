@@ -1,4 +1,4 @@
-export type Language = 'en' | 'de'
+export type Language = 'en' | 'de';
 
 const translations = {
   en: {
@@ -12,6 +12,7 @@ const translations = {
     fromTo: 'From–to',
     from: 'From',
     to: 'To',
+    now: "Now",
     extraBreaks: 'Extra breaks',
     noExtraBreaks: 'No extra breaks yet.',
     addBreak: '+ Add break',
@@ -39,6 +40,7 @@ const translations = {
     fromTo: 'Von–bis',
     from: 'Von',
     to: 'Bis',
+    now: "Jetzt",
     extraBreaks: 'Weitere Pausen',
     noExtraBreaks: 'Noch keine weiteren Pausen.',
     addBreak: '+ Pause hinzufügen',
@@ -55,16 +57,16 @@ const translations = {
     breaks: 'Pausen',
     switchLanguage: 'Auf Englisch wechseln',
   },
-} as const
+} as const;
 
-export type TranslationKey = keyof (typeof translations)['en']
+export type TranslationKey = keyof (typeof translations)['en'];
 
 export function detectLanguage(): Language {
-  const saved = localStorage.getItem('whc-language')
-  if (saved === 'en' || saved === 'de') return saved
-  return navigator.language.toLowerCase().startsWith('de') ? 'de' : 'en'
+  const saved = localStorage.getItem('whc-language');
+  if (saved === 'en' || saved === 'de') return saved;
+  return navigator.language.toLowerCase().startsWith('de') ? 'de' : 'en';
 }
 
 export function translate(lang: Language, key: TranslationKey): string {
-  return translations[lang][key]
+  return translations[lang][key];
 }
