@@ -85,12 +85,17 @@ export default function App() {
       : state.lunchMinutes;
   const extraBreakMin = state.breaks.reduce((sum, b) => sum + b.minutes, 0);
   const totalBreakMin = lunchMin + extraBreakMin;
-  const endMin = startMin + state.targetMinutes + totalBreakMin;
+  const totalDayMin = state.targetMinutes + totalBreakMin;
+  const endMin = startMin + totalDayMin;
   const nextDay = endMin >= DAY_MINUTES;
-  const nowMin = now.getHours() * 60 + now.getMinutes();
-  const workedMin = nowMin - startMin - totalBreakMin;
-  const remainingMin = endMin - nowMin;
-  const progress = Math.min(Math.max(workedMin / state.targetMinutes, 0), 1);
+  const startDate = new Date(now);
+  startDate.setHours(Math.floor(startMin / 60), startMin % 60, 0, 0);
+  const endDate = new Date(startDate.getTime() + totalDayMin * 60_000);
+  const nowTrunc = new Date(now);
+  nowTrunc.setSeconds(0, 0);
+  const workedMin = Math.floor((nowTrunc.getTime() - startDate.getTime()) / 60_000);
+  const remainingMin = Math.ceil((endDate.getTime() - nowTrunc.getTime()) / 60_000);
+  const progress = Math.min(Math.max(workedMin / Math.max(totalDayMin, 1), 0), 1);
   const done = remainingMin <= 0;
 
   return (
