@@ -110,6 +110,8 @@
   align-items: flex-end;
   justify-content: center;
   padding-bottom:16px;
+  max-width: 320px;
+  margin-inline: auto;
 }
 
 .field-row + .field-row {
@@ -123,6 +125,7 @@
   font-size: 0.9rem;
   color: var(--text-muted);
   min-width: 0;
+  flex: 1 1 0;
 }
 
 input[type='time'] {
@@ -178,6 +181,11 @@ input[type='time']:focus {
   background: var(--accent);
   color: var(--on-accent);
   box-shadow: inset 0 -3px 0 rgb(0 0 0 / 20%);
+}
+
+.lunch-field {
+  width: 320px;
+  max-width: 100%;
 }
 
 .lunch-range {

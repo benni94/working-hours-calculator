@@ -154,7 +154,7 @@ export default function App() {
               </div>
             </div>
             <div className="field-row">
-              <div className="field">
+              <div className="field lunch-field">
                 <div className="field-label-row">
                   <span>{t('lunchBreak')}</span>
                   <div className="mini-toggle" role="group">
