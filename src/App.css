@@ -26,6 +26,7 @@
 .header-controls {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 14px;
   flex-wrap: wrap;
   width: 100%;
@@ -53,17 +54,6 @@
   background: var(--accent);
   color: var(--on-accent);
   box-shadow: inset 0 -3px 0 rgb(0 0 0 / 20%);
-}
-
-.target {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: large;
-  font-weight: 700;
-  color: var(--text-muted);
-  flex-grow: 1;
-  justify-content: end;
 }
 
 .target input[type='time'] {
@@ -116,9 +106,14 @@
 .field-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 32px;
   align-items: flex-end;
-  justify-content: space-around;
+  justify-content: center;
+  padding-bottom:16px;
+}
+
+.field-row + .field-row {
+  margin-top: 14px;
 }
 
 .field {
@@ -188,7 +183,7 @@ input[type='time']:focus {
 .lunch-range {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 16px;
 }
 
 .range-sep {
@@ -251,6 +246,7 @@ input[type='time']:focus {
 .break-total,
 .empty {
   margin: 12px 0 0;
+  padding-bottom: 8px;
   font-size: 0.9rem;
   color: var(--text-muted);
 }

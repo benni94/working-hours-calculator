@@ -102,7 +102,6 @@ export default function App() {
     <div className="app">
       <header className="header">
         <div className="header-controls">
-          <h1>{t('appTitle')}</h1>
           <div className="lang-toggle" role="group" aria-label="Language">
             {(['en', 'de'] as const).map((l) => (
               <button
@@ -114,14 +113,6 @@ export default function App() {
               </button>
             ))}
           </div>
-          <label className="target">
-            <span>{t('dailyTarget')}</span>
-            <input
-              type="time"
-              value={minutesToTime(state.targetMinutes)}
-              onChange={(e) => update({ targetMinutes: timeToMinutes(e.target.value) })}
-            />
-          </label>
         </div>
       </header>
 
@@ -137,9 +128,9 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => {
-                        const current = new Date()
-                        setNow(current)
-                        update({ startTime: minutesToTime(current.getHours() * 60 + current.getMinutes()) })
+                        const current = new Date();
+                        setNow(current);
+                        update({ startTime: minutesToTime(current.getHours() * 60 + current.getMinutes()) });
                       }}
                     >
                       {t('now')}
@@ -153,6 +144,16 @@ export default function App() {
                   onChange={(e) => update({ startTime: e.target.value })}
                 />
               </div>
+              <div className="field">
+                <span>{t('dailyTarget')}</span>
+                <input
+                  type="time"
+                  value={minutesToTime(state.targetMinutes)}
+                  onChange={(e) => update({ targetMinutes: timeToMinutes(e.target.value) })}
+                />
+              </div>
+            </div>
+            <div className="field-row">
               <div className="field">
                 <div className="field-label-row">
                   <span>{t('lunchBreak')}</span>
@@ -192,7 +193,6 @@ export default function App() {
                       value={state.lunchTo}
                       onChange={(e) => update({ lunchTo: e.target.value })}
                     />
-                    <span className="range-result">= {formatDuration(lunchMin)}</span>
                   </div>
                 )}
               </div>
